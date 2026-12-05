@@ -1,0 +1,41 @@
+project_key,client_key,project_type,billing_model,rate_multiplier
+1,9,App Development,Time & Material,1.84
+2,10,Cloud Migration,Time & Material,1.59
+3,9,Cloud Migration,Fixed Price,1.3
+4,10,Data Engineering,Time & Material,1.63
+5,7,Cloud Migration,Time & Material,1.29
+6,2,Data Engineering,Time & Material,1.81
+7,11,QA & Testing,Fixed Price,1.57
+8,6,QA & Testing,Fixed Price,1.51
+9,7,Analytics,Fixed Price,1.44
+10,5,QA & Testing,Fixed Price,1.75
+11,3,App Development,Time & Material,1.49
+12,12,Analytics,Time & Material,1.23
+13,10,Cloud Migration,Time & Material,1.26
+14,8,App Development,Time & Material,2.06
+15,5,Analytics,Fixed Price,2.01
+16,10,App Development,Time & Material,1.81
+17,7,Data Engineering,Time & Material,1.4
+18,6,Cloud Migration,Fixed Price,2.07
+19,6,QA & Testing,Fixed Price,1.89
+20,3,Data Engineering,Time & Material,1.83
+21,2,Cloud Migration,Time & Material,1.58
+22,7,Data Engineering,Time & Material,1.41
+23,11,QA & Testing,Time & Material,1.24
+24,1,Cloud Migration,Time & Material,2.01
+25,11,App Development,Time & Material,1.58
+26,10,App Development,Time & Material,1.34
+27,4,Cloud Migration,Fixed Price,1.44
+28,8,QA & Testing,Time & Material,1.7
+29,2,Analytics,Time & Material,1.32
+30,10,Cloud Migration,Time & Material,1.96
+31,9,Data Engineering,Time & Material,1.87
+32,5,Analytics,Fixed Price,1.83
+33,1,QA & Testing,Time & Material,1.56
+34,12,QA & Testing,Fixed Price,1.75
+35,6,Data Engineering,Fixed Price,1.7
+36,11,App Development,Time & Material,1.77
+37,9,QA & Testing,Fixed Price,1.23
+38,10,Analytics,Time & Material,1.55
+39,10,Cloud Migration,Time & Material,1.19
+40,3,Analytics,Time & Material,1.62
