@@ -15,9 +15,9 @@ Where are we losing margin and people, and what should delivery leadership do ab
 5. **Not a driver:** time since last promotion was not significant (p = 0.25).
 
 ## Dashboard
-![Executive summary](images/dashboard_page1.png.png)
-![Delivery and margin](images/dashboard_page2.png.png)
-![Workforce and attrition](images/dashboard_page3.png.png)
+![Executive summary](dashboard_page1.png.png)
+![Delivery and margin](dashboard_page2.png.png)
+![Workforce and attrition](dashboard_page3.png.png)
 
 The full PDF export is in `dashboard/delivery_dashboard.pdf`. A one-page recommendation memo is in `memo.md`.
 
