@@ -19,7 +19,6 @@ Where are we losing margin and people, and what should delivery leadership do ab
 ![Delivery and margin](images/dashboard_page2.png.png)
 ![Workforce and attrition](images/dashboard_page3.png.png)
 
-
 The full PDF export is in `dashboard/delivery_dashboard.pdf`. A one-page recommendation memo is in `memo.md`.
 
 ## Data
@@ -44,6 +43,11 @@ dashboard/       Power BI file and PDF export
 images/          dashboard screenshots
 ```
 
+## How to run
+1. Download the IBM HR Analytics dataset from Kaggle into `data/raw/`.
+2. Run `generate_delivery_data.py`, then `load_raw.py` (set your PostgreSQL password).
+3. Run the SQL files in `sql/` in order.
+4. Run `stats_tests.py` for the statistical tests.
 
 ## Limitations
 - Delivery data is synthetic, so client and margin figures illustrate the method and are not real company results.
