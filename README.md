@@ -32,7 +32,7 @@ I also added 15 bad records on purpose (negative hours, missing revenue, duplica
 
 My suggestions are in [memo.md](memo.md).
 
-![Delivery and margin](DashboardIT2.png)
+![Delivery and margin](DashboardIT.png)
 ![Workforce and attrition](DashboardIT3.png)
 
 ## Things to keep in mind
