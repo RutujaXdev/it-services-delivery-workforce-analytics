@@ -2,27 +2,27 @@
 
 **To:** Head of Delivery
 **From:** Rutuja Kulkarni, Data Analyst
-**Data:** 24 months (Dec 2024 to Nov 2026), 961 delivery staff, 12 clients, 40 projects. Delivery data is synthetic; attrition data is from the IBM HR Analytics dataset.
+**Data:** 24 months (Dec 2024 to Nov 2026), 961 delivery staff, 12 clients, 40 projects. Delivery data is synthetic. Employee data is IBM's fictional HR Attrition sample.
 
 ## Summary
-Revenue was 236.75M at a 23.35% margin and 80.7% utilization. Three issues need attention: attrition, client concentration and pricing.
+Revenue was 236.75M at a 23.35% margin and 80.7% utilization. Three things need attention: attrition, client concentration and pricing.
 
-## Recommendation 1: Cut overtime and support first-year staff
-- Attrition is 27.3% for staff working overtime versus 8.6% without, about 3x higher (chi-square, p < 0.001).
-- Staff in their first year leave at 31.5%, against 9-13% for every other tenure group.
-- Action: set an overtime limit and add a structured onboarding and mentoring plan for new joiners.
-- Time since last promotion was not significant (p = 0.25), so promotion timing is not the priority.
+## 1. Look at overtime and support newer staff
+- 27.3% of staff working overtime left, compared with 8.6% of the others (chi-square, p < 0.001).
+- Staff with under 2 years at the company left at 31.5%, against 9-13% for the other tenure groups.
+- Action: review overtime workloads and add onboarding and mentoring for new joiners.
+- Time since last promotion was not significant (p = 0.25).
 
-## Recommendation 2: Fix the pricing of Hooli Media and reduce dependence on it
-- Hooli Media is 18% of revenue, the largest client, but its margin is only 18.42% against 23.35% overall.
-- The top 5 clients are 59.2% of revenue, so losing one would hurt.
+## 2. Improve margin on Hooli Media and rely on it less
+- Hooli Media is the largest client at 18% of revenue, but its margin is 18.42% against 23.35% overall.
+- The top 5 clients bring 59.2% of revenue, so losing one would hurt.
 - Umbrella Pharma has the lowest margin at 9.23%.
-- Action: renegotiate rates for Hooli Media and Umbrella Pharma, and grow clients with margins above 30% (Globex Insurance, Stark Energy, Initech Logistics).
+- Action: renegotiate rates with Hooli Media and Umbrella Pharma, and grow clients with margins above 30% (Globex Insurance, Stark Energy, Initech Logistics, Northwind Retail).
 
-## Recommendation 3: Review Time & Material pricing in Analytics
-- Analytics projects earn 33.8% margin on Fixed Price but only 12.3% on Time & Material, against a 23.35% overall margin.
-- Action: reprice Time & Material Analytics work, or move it to fixed price.
-- Caution: with 40 projects spread across 5 types and 2 billing models, some groups contain only a few projects. Check the project count behind each bar before acting.
+## 3. Review Time & Material pricing in Analytics
+- Analytics projects earn 33.8% margin on Fixed Price but 12.3% on Time & Material.
+- Action: reprice Time & Material Analytics work, or move it to Fixed Price.
+- Check the number of projects in each group first, as some are small.
 
-## Watch: Monthly revenue is falling
-Monthly revenue fell from about 10.3M to 9.4M over the period. In this dataset, leavers stop billing and are not replaced, so attrition is directly reducing revenue.
+## Note on falling revenue
+Monthly revenue fell from about 10.3M to 9.4M. In this data, people who leave are not replaced, so their billing stops.
