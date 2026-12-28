@@ -1,56 +1,56 @@
-# IT Services Delivery & Workforce Analytics
+# IT Services Delivery and Workforce Analytics
 
-End-to-end analytics project for an IT services company: where is margin being lost, and why are people leaving?
+I made this project to answer two questions about an IT services company: where is it losing margin, and why are people leaving?
 
-**Tools:** Python (Pandas, NumPy, SciPy, SQLAlchemy), PostgreSQL, SQL, Excel (Power Query, XLOOKUP, pivot tables), Power BI
+![Executive summary](DashboardIT1.png)
 
-## Business question
-Where are we losing margin and people, and what should delivery leadership do about it?
+## The data
 
-## Key findings
-1. **Overtime and attrition:** staff working overtime left at 27.3% vs 8.6% without overtime, about 3x higher (chi-square, p < 0.001).
-2. **First-year staff leave most:** 31.5% attrition for 0-1 years of tenure vs 9-13% for every other group (p < 0.001).
-3. **Client concentration:** Hooli Media is 18% of revenue but earns only an 18.4% margin vs 23.35% overall. The top 5 clients are 59% of revenue.
-4. **Pricing gap:** Analytics projects earn 33.8% margin on Fixed Price vs 12.3% on Time & Material.
-5. **Not a driver:** time since last promotion was not significant (p = 0.25).
+Employee data is the IBM HR Attrition dataset from Kaggle. It's a fictional sample created by IBM. I treated the 961 Research & Development staff as the delivery team.
 
-## Dashboard
-![Executive summary](dashboard_page1.png.png)
-![Delivery and margin](dashboard_page2.png.png)
-![Workforce and attrition](dashboard_page3.png.png)
+I couldn't find public data for clients, projects and billing, so I generated it with Python. The revenue and margin numbers are not from a real company.
 
-The full PDF export is in `dashboard/delivery_dashboard.pdf`. A one-page recommendation memo is in `memo.md`.
+I also added 15 bad records on purpose (negative hours, missing revenue, duplicates) to check that my cleaning step catches them.
 
-## Data
-- **Employees:** IBM HR Analytics Employee Attrition dataset (Kaggle), real data. Research & Development staff (961 people) are treated as delivery staff.
-- **Delivery data:** clients, projects and monthly billing for 24 months were **generated synthetically** with Python (`generate_delivery_data.py`) and linked to the IBM employees.
-- **Planted signals:** the synthetic data includes 15 deliberately bad records (negative hours, missing revenue, duplicates) to test validation, and higher bench time in the last 4 months before an employee leaves. The bench-time result in the analysis is a check that the method detects it, not a real-world finding.
+## What I did
 
-## Pipeline
-1. **Generate and validate:** Python creates the data; validation checks find all 15 bad records.
-2. **Load:** raw tables go into a `raw` schema in PostgreSQL.
-3. **Clean:** a SQL view removes the bad records without touching the raw tables (21,805 rows become 21,790).
-4. **Model:** star schema with one fact table and four dimensions (employee, client, project, date).
-5. **Analyze:** SQL (CTEs, window functions such as `RANK()` and `LAG()`) and statistical tests in Python.
-6. **Report:** Excel workbook with Power Query and pivot tables, and a 3-page Power BI dashboard.
+1. Generated the delivery data and checked it for problems
+2. Loaded it into PostgreSQL
+3. Removed bad rows using a view, so the raw tables stay as they were
+4. Built a star schema with one fact table and four dimensions
+5. Used SQL for margin, utilization and client revenue
+6. Ran chi-square tests in Python on attrition
+7. Built a 3-page Power BI dashboard ([delivery_dashboards.pbix](delivery_dashboards.pbix))
 
-## Repository structure
-```
-data/raw/        source and generated CSVs
-sql/             clean views, star schema, analysis queries
-excel/           exported tables and workbook
-dashboard/       Power BI file and PDF export
-images/          dashboard screenshots
-```
+## What I found
 
-## How to run
-1. Download the IBM HR Analytics dataset from Kaggle into `data/raw/`.
-2. Run `generate_delivery_data.py`, then `load_raw.py` (set your PostgreSQL password).
-3. Run the SQL files in `sql/` in order.
-4. Run `stats_tests.py` for the statistical tests.
+- People working overtime left at 27.3%, compared with 8.6% for others.
+- Staff with under 2 years at the company left the most (31.5%).
+- The biggest client, Hooli Media, brings 18% of revenue but has an 18.4% margin. The overall margin is 23.35%.
+- In Analytics projects, Fixed Price earned 33.8% margin and Time & Material only 12.3%.
+- Time since last promotion didn't make a significant difference.
 
-## Limitations
-- Delivery data is synthetic, so client and margin figures illustrate the method and are not real company results.
-- Chi-square tests show association, not cause.
-- The dataset has no hiring, so revenue declines as people leave.
-- Some project-type and billing-model groups contain few projects, so those margin gaps may partly reflect chance.
+My suggestions are in [memo.md](memo.md).
+
+![Delivery and margin](DashboardIT2.png)
+![Workforce and attrition](DashboardIT3.png)
+
+## Things to keep in mind
+
+- A chi-square test shows a link, not the cause.
+- Some project groups are small, so their margin gaps could be chance.
+- Revenue falls over time because people who leave aren't replaced in my data.
+
+## How to run it
+
+You need Python, PostgreSQL and a database called `delivery_analytics`. Put your password in the scripts where it says `YOUR_PASSWORD`.
+
+Install the libraries with `pip install pandas numpy scipy sqlalchemy psycopg2-binary kagglehub`.
+
+1. `python download_data.py`
+2. `python generate_delivery_data.py`
+3. `python validate_data.py`
+4. `python raw_file.py`
+5. Run `01_clean_views.sql`, `02_star_schema.sql` and `03_analysis.sql`
+6. `python stats_tests.py`
+7. `python export_for_excel.py`
