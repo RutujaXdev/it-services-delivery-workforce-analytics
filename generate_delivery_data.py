@@ -1,10 +1,8 @@
 """
-Generates SYNTHETIC delivery data (clients, projects, monthly billing) linked to the
-real IBM HR Analytics Attrition dataset. Say clearly in your README that delivery data is synthetic.
+Creates synthetic clients, projects and monthly billing data,
+linked to IBM's fictional HR Attrition sample.
 
-Input : data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv   (download from Kaggle)
-Output: data/raw/clients.csv, projects.csv, project_month_fact.csv, employees_raw.csv
-Run   : python generate_delivery_data.py
+Run: python generate_delivery_data.py
 """
 import numpy as np, pandas as pd
 rng = np.random.default_rng(42)
