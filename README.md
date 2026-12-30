@@ -27,7 +27,7 @@ I also added 15 bad records on purpose (negative hours, missing revenue, duplica
 - People working overtime left at 27.3%, compared with 8.6% for others.
 - Staff with under 2 years at the company left the most (31.5%).
 - The biggest client, Hooli Media, brings 18% of revenue but has an 18.4% margin. The overall margin is 23.35%.
-- In Analytics projects, Fixed Price earned 33.8% margin and Time & Material only 12.3%.
+- In Analytics projects, Fixed Price showed 33.8% margin and Time & Material 12.3%. This is not a pricing effect: billing model is assigned at random and not used to calculate revenue or cost.
 - Time since last promotion didn't make a significant difference.
 
 My suggestions are in [memo.md](memo.md).
@@ -37,6 +37,8 @@ My suggestions are in [memo.md](memo.md).
 ## Things to keep in mind
 
 - A chi-square test shows a link, not the cause.
+- Each project has a random rate multiplier, so margin gaps between clients and projects come from the generator.
+- I built two patterns into the data: overtime staff get higher utilization, and utilization drops in a leaver's last 4 months.
 - Some project groups are small, so their margin gaps could be chance.
 - Revenue falls over time because people who leave aren't replaced in my data.
 
