@@ -5,7 +5,7 @@
 **Data:** 24 months (Dec 2024 to Nov 2026), 961 delivery staff, 12 clients, 40 projects. Delivery data is synthetic. Employee data is IBM's fictional HR Attrition sample.
 
 ## Summary
-Revenue was 236.75M at a 23.35% margin and 80.7% utilization. Three things need attention: attrition, client concentration and pricing.
+Revenue was 236.75M at a 23.35% margin and 80.7% utilization. Two things need attention: attrition and client concentration. Pricing by billing model cannot be judged from this data.
 
 ## 1. Look at overtime and support newer staff
 - 27.3% of staff working overtime left, compared with 8.6% of the others (chi-square, p < 0.001).
@@ -19,10 +19,10 @@ Revenue was 236.75M at a 23.35% margin and 80.7% utilization. Three things need 
 - Umbrella Pharma has the lowest margin at 9.23%.
 - Action: renegotiate rates with Hooli Media and Umbrella Pharma, and grow clients with margins above 30% (Globex Insurance, Stark Energy, Initech Logistics, Northwind Retail).
 
-## 3. Review Time & Material pricing in Analytics
-- Analytics projects earn 33.8% margin on Fixed Price but 12.3% on Time & Material.
-- Action: reprice Time & Material Analytics work, or move it to Fixed Price.
-- Check the number of projects in each group first, as some are small.
+## 3. Do not change pricing models based on this data
+- Analytics shows 33.8% margin on Fixed Price (3 projects) and 12.3% on Time & Material (4 projects).
+- In this synthetic data, billing model is assigned at random and does not affect revenue or cost. The gap comes from the rate multipliers.
+- Action: before repricing, compare real project billing and costs by billing model, with more projects in each group.
 
 ## Note on falling revenue
 Monthly revenue fell from about 10.3M to 9.4M. In this data, people who leave are not replaced, so their billing stops.
